@@ -79,23 +79,25 @@ git pull origin main
 ---
 
 ## 🌐 4. ตารางพิกัดเข้าใช้งานระบบผ่านหน้าเว็บ (Web UI Matrix)
+> **Security note:** รหัสผ่านจริงอยู่เฉพาะในไฟล์ `.env` บนโฮสต์ (ไม่ commit) เอกสารนี้ใช้ placeholder เท่านั้น
+
 คุณสามารถเปิดโปรแกรมเว็บเบราว์เซอร์บนเครื่อง Dell Windows Workstation หรืออุปกรณ์ในเครือข่าย Tailscale เพื่อเข้าใช้งานระบบได้ทันที:
 
 | บริการ (Service) | พอร์ต / ลิงก์เข้าเว็บ | หน้าที่รับผิดชอบ | ข้อมูลล็อกอินเริ่มต้น (Credentials) |
 | :--- | :--- | :--- | :--- |
 | **Homepage** | `http://home.mew.lab` | หน้าแดชบอร์ดศูนย์กลางรวมทุกแอปในบ้าน และมาตรวัดทรัพยากรเรียลไทม์ | ไม่ต้องล็อกอิน (เข้าผ่านแลน/Tailscale) |
-| **Portainer CE** | `http://portainer.mew.lab`<br>*(หรือ `https://100.116.167.3:9443`)* | แผงควบคุม ตรวจสอบ และสั่งการ Docker Container ผ่านปุ่มบนเว็บ | 🛡️ **Guarded by Authelia SSO** |
-| **Grafana** | `http://grafana.mew.lab` | ห้องบัญชาการจอภาพ Mission Control สไตล์ NASA แปลงตัวเลขเป็นกราฟิกสวยหรู 24 ชั่วโมง | **User:** `admin`<br>**Pass:** `REDACTED` |
+| **Portainer CE** | `http://portainer.mew.lab`<br>*(หรือ `https://<tailscale-ip>:9443`)* | แผงควบคุม ตรวจสอบ และสั่งการ Docker Container ผ่านปุ่มบนเว็บ | 🛡️ **Guarded by Authelia SSO** |
+| **Grafana** | `http://grafana.mew.lab` | ห้องบัญชาการจอภาพ Mission Control สไตล์ NASA แปลงตัวเลขเป็นกราฟิกสวยหรู 24 ชั่วโมง | **User:** `${SERVICE_USER}`<br>**Pass:** `${SERVICE_PASSWORD}` |
 | **VictoriaMetrics** | `http://vmetrics.mew.lab`<br>*(หรือ `:8428`)* | เครื่องยนต์ Time-Series Database ที่เก็บข้อมูลชีพจร (ประหยัดแรมกว่า Prometheus 5 เท่า) | ภายในระบบ (Prometheus Scrape API) |
 | **Traefik** | `http://traefik.mew.lab` | ตำรวจจราจรผู้แจกแจง Domain name และ SSL Certificate ให้ทุกแอปในบ้าน (Edge Ingress) | 🛡️ **Guarded by Authelia SSO** |
-| **AdGuard Home** | `http://adguard.mew.lab`<br>*(หรือ `:8081`)* | ศูนย์ควบคุม DNS และหลุมดำดูดโฆษณา (Ad-blocker) ประจำบ้าน | **User:** `admin` หรือ `mew`<br>**Pass:** `REDACTED` |
-| **Vaultwarden** | `https://homelab.tail35e4b4.ts.net` | ตู้เซฟรหัสผ่านส่วนตัวสุดปลอดภัย (เข้าผ่าน Tailscale HTTPS) | ล็อกอินด้วยบัญชีส่วนตัว |
+| **AdGuard Home** | `http://adguard.mew.lab`<br>*(หรือ `:8081`)* | ศูนย์ควบคุม DNS และหลุมดำดูดโฆษณา (Ad-blocker) ประจำบ้าน | **User:** `${SERVICE_USER}`<br>**Pass:** `${SERVICE_PASSWORD}` |
+| **Vaultwarden** | `https://`<tailscale-magicdns-host>`` | ตู้เซฟรหัสผ่านส่วนตัวสุดปลอดภัย (เข้าผ่าน Tailscale HTTPS) | ล็อกอินด้วยบัญชีส่วนตัว |
 | **Uptime Kuma** | `http://kuma.mew.lab` | ยามเฝ้าระวังเซิร์ฟเวอร์ คอยแจ้งเตือนผ่าน Telegram/Discord ทันทีถ้าระบบหรือเน็ตเวิร์กล่ม | 🛡️ **Guarded by Authelia SSO** |
-| **pgAdmin 4** | `http://pgadmin.mew.lab` | แดชบอร์ดบริหารจัดการฐานข้อมูลกลาง (PostgreSQL DBaaS) | 🛡️ **Guarded by Authelia SSO**<br>(Master DB: `admin@mew.lab` / `REDACTED`) |
-| **Nextcloud** | `http://cloud.mew.lab` | ไดรฟ์คลาวด์ส่วนตัว ซิงค์ไฟล์ รูปภาพ และสำรองข้อมูลจากมือถือ | **User:** `admin`<br>**Pass:** `REDACTED` |
-| **PostgreSQL** | `postgres:5432` *(Internal)* | ฐานข้อมูล Relational Database กลางสำหรับแอปทั้งบ้าน | **User:** `admin`<br>**DB:** `homelab` |
-| **Redis Cache** | `redis:6379` *(Internal)* | In-Memory Cache & Message Queue Layer | `REDACTED` |
-| **Authelia SSO** | `http://auth.mew.lab` | ศูนย์กลางยืนยันตัวตน Single Sign-On และ 2FA Gateway | **User:** `admin` หรือ `mew`<br>**Pass:** `REDACTED` *(หรือ OTP)* |
+| **pgAdmin 4** | `http://pgadmin.mew.lab` | แดชบอร์ดบริหารจัดการฐานข้อมูลกลาง (PostgreSQL DBaaS) | 🛡️ **Guarded by Authelia SSO**<br>(Master DB credentials: `${POSTGRES_USER}` / `${POSTGRES_PASSWORD}` from host `.env`) |
+| **Nextcloud** | `http://cloud.mew.lab` | ไดรฟ์คลาวด์ส่วนตัว ซิงค์ไฟล์ รูปภาพ และสำรองข้อมูลจากมือถือ | **User:** `${SERVICE_USER}`<br>**Pass:** `${SERVICE_PASSWORD}` |
+| **PostgreSQL** | `postgres:5432` *(Internal)* | ฐานข้อมูล Relational Database กลางสำหรับแอปทั้งบ้าน | **User:** `${SERVICE_USER}`<br>**DB:** `homelab` |
+| **Redis Cache** | `redis:6379` *(Internal)* | In-Memory Cache & Message Queue Layer | `${SERVICE_PASSWORD}` |
+| **Authelia SSO** | `http://auth.mew.lab` | ศูนย์กลางยืนยันตัวตน Single Sign-On และ 2FA Gateway | **User:** `${SERVICE_USER}`<br>**Pass:** `${SERVICE_PASSWORD}` *(หรือ OTP)* |
 
 ---
 
@@ -258,7 +260,7 @@ sudo resize2fs /dev/mapper/ubuntu--vg-ubuntu--lv
 2. **pgAdmin 4 Web Console (`pgadmin`):**
    * เข้าใช้งาน: `http://pgadmin.mew.lab` (พอร์ตภายในคือ **`8080`**)
    * **Auto-Provisioning (`servers.json`):** ฝังไฟล์คอนฟิกไว้ที่ `/data/docker/pgadmin/config/servers.json` แมปเข้า `/pgadmin4/servers.json:ro` เพื่อเชื่อมต่อฐานข้อมูล `postgres` ให้อัตโนมัติ
-   * บัญชีเข้าใช้งาน: `admin@mew.lab` / `REDACTED`
+   * บัญชีเข้าใช้งาน: `${SERVICE_USER}` / `${SERVICE_PASSWORD}`
 3. **Automated Backup System (`postgres-backup`):**
    * สำรองข้อมูลลงโฟลเดอร์ `/data/docker/postgres/backups` ทุกวันเวลาเที่ยงคืน
    * นโยบายการเก็บรักษา: รายวัน 7 วัน, รายสัปดาห์ 4 สัปดาห์, รายเดือน 6 เดือน
@@ -288,19 +290,19 @@ sudo resize2fs /dev/mapper/ubuntu--vg-ubuntu--lv
 
 ### 🔌 รูปแบบการเชื่อมต่อสำหรับแอปพลิเคชัน (Connection Strings)
 * **Internal Host:** `redis:6379`
-* **Connection URI:** `redis://:REDACTED@redis:6379/0` (หรือตามรหัสผ่านใน `.env`)
+* **Connection URI:** `redis://:${REDIS_PASSWORD}@redis:6379/0` (หรือตามรหัสผ่านใน `.env`)
 
 ### 🧪 คำสั่งทดสอบและตรวจสอบ Redis ผ่าน Terminal (SRE Commands)
 ```bash
 # 1. ทดสอบการตอบรับ (Ping / Pong)
-docker exec -it redis redis-cli -a REDACTED ping
+docker exec -it redis redis-cli -a "$REDIS_PASSWORD" ping
 
 # 2. ทดสอบเขียนและอ่านข้อมูล (Set / Get Test)
-docker exec -it redis redis-cli -a REDACTED set test_key "homelab_redis_ok"
-docker exec -it redis redis-cli -a REDACTED get test_key
+docker exec -it redis redis-cli -a "$REDIS_PASSWORD" set test_key "homelab_redis_ok"
+docker exec -it redis redis-cli -a "$REDIS_PASSWORD" get test_key
 
 # 3. ดูสถิติการใช้ RAM และจำนวน Key ในระบบ
-docker exec -it redis redis-cli -a REDACTED info memory
+docker exec -it redis redis-cli -a "$REDIS_PASSWORD" info memory
 ```
 
 ---
@@ -310,7 +312,7 @@ docker exec -it redis redis-cli -a REDACTED info memory
 ### 🏛️ สถาปัตยกรรม Authelia ใน Homelab
 * **Ultra-Lightweight:** เขียนด้วย Go binary กิน RAM ต่ำมากเพียง **~35MB**
 * **Database Backend:** ผูกกับ **PostgreSQL 16** (`homelab` database)
-* **Session Store:** ผูกกับ **Redis 7** (`redis://:REDACTED@redis:6379/1`)
+* **Session Store:** ผูกกับ **Redis 7** (`redis://:`${SERVICE_PASSWORD}`@redis:6379/1`)
 * **User Store:** บัญชีผู้ใช้บันทึกในรูปแบบไฟล์ `/data/docker/authelia/config/users_database.yml` เข้ารหัสผ่านด้วยอัลกอริทึมระดับสูงสุด **Argon2id**
 
 ### 🪄 วิธีเสกคุ้มกันหน้าเว็บใดๆ ด้วย Authelia (Traefik ForwardAuth Magic)
@@ -382,7 +384,7 @@ docker exec -u www-data -it nextcloud php occ user:resetpassword admin
 ## 🛡️ 13. คัมภีร์ระบบความปลอดภัยและการจัดการ Secret (Enterprise Secret Contract & SRE Hardening)
 
 ### 🏛️ สถาปัตยกรรมการแยกขาดข้อมูลลับ (GitOps Secret Decoupling)
-1. **Public Repository Hygiene:** ไฟล์ที่อยู่ใน Git (`compose.yaml`, `configuration.yml`, `.env.example`) **จะไม่มีรหัสผ่านจริงหรือ Fallback อ่อนแอ (`REDACTED`) ฝังอยู่เด็ดขาด**
+1. **Public Repository Hygiene:** ไฟล์ที่อยู่ใน Git (`compose.yaml`, `configuration.yml`, `.env.example`) **จะไม่มีรหัสผ่านจริงหรือ Fallback อ่อนแอ (`${SERVICE_PASSWORD}`) ฝังอยู่เด็ดขาด**
 2. **Server Secret Contract:** ค่ารหัสผ่านทั้งหมดจะสถิตอยู่ที่ไฟล์ `/data/docker/.env` บนเครื่องเซิร์ฟเวอร์ `mew@homelab` เพียงที่เดียวเท่านั้น
 3. **Container Environment Injection:** Docker Compose จะดึงค่าจาก `.env` ไปจ่ายให้คอนเทนเนอร์แต่ละตัวผ่าน Environment Variables อัตโนมัติ
 
@@ -393,7 +395,7 @@ docker exec -u www-data -it nextcloud php occ user:resetpassword admin
 | บริการ (Service) | วิธีรีเซ็ตรหัสผ่านฉุกเฉิน / กู้คืนระบบผ่าน CLI |
 | :--- | :--- |
 | **🩺 Uptime Kuma** | `docker exec -it uptime-kuma npm run reset-password` *(เลือก user แล้วพิมพ์รหัสใหม่)* |
-| **🛡️ AdGuard Home** | • **แก้รหัสเป็น REDACTED:**<br>`HASH=$(docker run --rm httpd:alpine htpasswd -B -n -b admin REDACTED \| cut -d: -f2)`<br>`sudo sed -i "s\|password:.*\|password: '$HASH'\|g" /data/docker/adguardhome/conf/AdGuardHome.yaml`<br>• **ปลดแบน IP ที่โดนบล็อก (Rate Limit):**<br>`sudo rm -f /ssd-data/adguardhome/work/data/sessions.db && docker restart adguardhome` |
+| **🛡️ AdGuard Home** | • **แก้รหัสเป็น `${SERVICE_PASSWORD}`:**<br>`HASH=$(docker run --rm httpd:alpine htpasswd -B -n -b admin `${SERVICE_PASSWORD}` \| cut -d: -f2)`<br>`sudo sed -i "s\|password:.*\|password: '$HASH'\|g" /data/docker/adguardhome/conf/AdGuardHome.yaml`<br>• **ปลดแบน IP ที่โดนบล็อก (Rate Limit):**<br>`sudo rm -f /ssd-data/adguardhome/work/data/sessions.db && docker restart adguardhome` |
 | **☁️ Nextcloud** | `docker exec -u www-data -it nextcloud php occ user:resetpassword admin` |
 | **🐘 PostgreSQL** | `docker exec -it postgres psql -U admin -d homelab -c "ALTER USER admin WITH PASSWORD 'YourNewPassword';"` |
 | **🔑 Authelia SSO** | • สร้างแฮชรหัสผ่านใหม่:<br>`docker exec -it authelia authelia crypto hash generate argon2 --password 'NewPassword'`<br>• นำก้อนแฮชไปใส่ใน `/data/docker/authelia/config/users_database.yml` แล้วสั่ง `docker restart authelia` |
